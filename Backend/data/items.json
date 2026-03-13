@@ -1,0 +1,24 @@
+[
+  {
+    "id": "253dcc2e-3a7c-42cc-86b4-09d7cf6e06af",
+    "status": "lost",
+    "title": "sql book",
+    "category": "Electronics",
+    "location": "library6",
+    "date": "2026-03-13",
+    "details": "black",
+    "contact": "cess@gmail.com",
+    "createdAt": "2026-03-13T08:52:24.643Z"
+  },
+  {
+    "id": "1c2a7b5e-e2ca-4e96-8b92-829eafbefd3f",
+    "status": "found",
+    "title": "calculator",
+    "category": "Electronics",
+    "location": "library6",
+    "date": "2026-03-13",
+    "details": "black",
+    "contact": "0701663797",
+    "createdAt": "2026-03-13T08:56:47.058Z"
+  }
+]

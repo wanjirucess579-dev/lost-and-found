@@ -1,0 +1,182 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lost & Found System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">LF</div>
+      <div>
+        <h1>Lost & Found System</h1>
+        <p>Fast, clear reporting for school items.</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="tab active" data-tab="lost">Post Lost</button>
+      <button class="tab" data-tab="found">Post Found</button>
+      <button class="tab" data-tab="search">Search</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>Get items back to their owners, quickly.</h2>
+        <p>Report a lost or found item and help the school community reconnect with their belongings.</p>
+        <div class="stats">
+          <div class="stat">
+            <span id="lostCount">0</span>
+            <label>Lost Posts</label>
+          </div>
+          <div class="stat">
+            <span id="foundCount">0</span>
+            <label>Found Posts</label>
+          </div>
+          <div class="stat">
+            <span id="matchCount">0</span>
+            <label>Matches</label>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>How it works</h3>
+        <ul>
+          <li>Post lost or found items with clear details.</li>
+          <li>Search by keyword, category, or location.</li>
+          <li>Contact owners safely with built‑in messaging.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-lost">
+      <div class="panel-header">
+        <h3>Post Lost Item</h3>
+        <p>Describe what was lost and where it was last seen.</p>
+      </div>
+      <form id="lostForm" class="item-form">
+        <div class="field">
+          <label>Item name</label>
+          <input required name="title" placeholder="Blue backpack" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select required name="category">
+            <option value="">Select</option>
+            <option>Backpack</option>
+            <option>Electronics</option>
+            <option>Clothing</option>
+            <option>Books</option>
+            <option>Sports</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Last seen location</label>
+          <input required name="location" placeholder="Library, Room 12" />
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input required type="date" name="date" />
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea required name="details" placeholder="Describe color, size, markings..." rows="4"></textarea>
+        </div>
+        <div class="field">
+          <label>Owner contact</label>
+          <input required name="contact" placeholder="Email or phone" />
+        </div>
+        <button class="primary" type="submit">Post Lost Item</button>
+      </form>
+    </section>
+
+    <section class="panel" id="panel-found" hidden>
+      <div class="panel-header">
+        <h3>Post Found Item</h3>
+        <p>Share details so the owner can identify it.</p>
+      </div>
+      <form id="foundForm" class="item-form">
+        <div class="field">
+          <label>Item name</label>
+          <input required name="title" placeholder="Calculator" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select required name="category">
+            <option value="">Select</option>
+            <option>Backpack</option>
+            <option>Electronics</option>
+            <option>Clothing</option>
+            <option>Books</option>
+            <option>Sports</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Found location</label>
+          <input required name="location" placeholder="Hallway B" />
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input required type="date" name="date" />
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea required name="details" placeholder="Brand, color, unique marks..." rows="4"></textarea>
+        </div>
+        <div class="field">
+          <label>Finder contact</label>
+          <input required name="contact" placeholder="Email or phone" />
+        </div>
+        <button class="primary" type="submit">Post Found Item</button>
+      </form>
+    </section>
+
+    <section class="panel" id="panel-search" hidden>
+      <div class="panel-header">
+        <h3>Search Items</h3>
+        <p>Filter by keyword, category, and status.</p>
+      </div>
+      <div class="search-controls">
+        <input id="searchInput" placeholder="Search keyword..." />
+        <select id="statusFilter">
+          <option value="all">All</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
+        </select>
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option>Backpack</option>
+          <option>Electronics</option>
+          <option>Clothing</option>
+          <option>Books</option>
+          <option>Sports</option>
+          <option>Other</option>
+        </select>
+        <button id="clearFilters" class="ghost">Clear</button>
+      </div>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <div id="contactModal" class="modal" hidden>
+    <div class="modal-card">
+      <h3>Contact Owner</h3>
+      <p id="contactName"></p>
+      <div class="contact-detail" id="contactDetail"></div>
+      <button id="closeModal" class="ghost">Close</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Tip: Always verify the item before sharing personal details.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
